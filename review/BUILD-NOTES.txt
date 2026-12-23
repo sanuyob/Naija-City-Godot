@@ -1,0 +1,9 @@
+Urban Strike / Naija City — published Web preview
+
+Engine: Godot 4.8
+Build: 2026-12-23
+WebGL2 is required.
+PCK is split into two stream-loaded files under /pck because GitHub rejects single files larger than 100 MB.
+PBR models embed Poly Haven CC0 base-colour, OpenGL normal and roughness/metallic textures. UVs are present on all exported mesh primitives.
+The gallery includes GLB and editable Blender source files.
+Not an Android APK; the Android SDK/export template is not installed in the build environment.

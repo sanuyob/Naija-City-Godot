@@ -1,0 +1,7 @@
+Poly Haven PBR assets — CC0
+
+Downloaded through the official Poly Haven API for Urban Strike / Naija City.
+Assets: rough_linen, brown_leather, metal_plate_02, rubber_tiles, weathered_pvc_tank.
+Maps: 2K diffuse (where applicable), OpenGL normal, roughness, metallic and ambient occlusion (where published).
+Poly Haven assets are CC0; the game credits Poly Haven as the source: https://polyhaven.com/license
+Official API: https://polyhaven.com/our-api

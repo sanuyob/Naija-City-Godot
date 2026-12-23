@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Naija City - Godot Migration</title>
+		<title>Urban Strike - District 01</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -110,19 +110,17 @@ body {
 		</div>
 
 		<script src="index.js"></script>
-		<script>
-/* Godot PCK split-loader: stream three GitHub Pages-safe chunks as one PCK. */
+<script>
+/* Urban Strike PCK segment loader: GitHub Pages has a 100 MB per-file limit. */
 (function () {
   const originalFetch = window.fetch.bind(window);
-  const chunks = ["pck/segment-001", "pck/segment-002", "pck/segment-003"];
-  const pckSize = 217915884;
+  const chunks = ['pck/segment-001', 'pck/segment-002'];
+  const pckSize = 147911580;
   window.fetch = function (resource, init) {
     let url;
-    try {
-      const target = resource instanceof Request ? resource.url : String(resource);
-      url = new URL(target, window.location.href);
-    } catch (_) { return originalFetch(resource, init); }
-    if (url.origin !== window.location.origin || !url.pathname.endsWith("/index.pck")) return originalFetch(resource, init);
+    try { const target = resource instanceof Request ? resource.url : String(resource); url = new URL(target, window.location.href); }
+    catch (_) { return originalFetch(resource, init); }
+    if (url.origin !== window.location.origin || !url.pathname.endsWith('/index.pck')) return originalFetch(resource, init);
     const headers = init && init.headers;
     const rangeHeader = headers && (headers.Range || headers.range);
     if (rangeHeader) return originalFetch(resource, init);
@@ -130,28 +128,24 @@ body {
       async start(controller) {
         try {
           for (const part of chunks) {
-            const response = await originalFetch(part, { credentials: "same-origin" });
-            if (!response.ok || !response.body) throw new Error("Could not load city data segment: " + part);
+            const response = await originalFetch(part, { credentials: 'same-origin' });
+            if (!response.ok || !response.body) throw new Error('Could not load game data segment: ' + part);
             const reader = response.body.getReader();
-            while (true) {
-              const item = await reader.read();
-              if (item.done) break;
-              controller.enqueue(item.value);
-            }
+            while (true) { const item = await reader.read(); if (item.done) break; controller.enqueue(item.value); }
           }
           controller.close();
         } catch (error) { controller.error(error); }
       }
     });
     return Promise.resolve(new Response(stream, { status: 200, headers: {
-      "Content-Type": "application/octet-stream", "Content-Length": String(pckSize),
-      "Cache-Control": "public, max-age=31536000, immutable"
+      'Content-Type': 'application/octet-stream', 'Content-Length': String(pckSize), 'Cache-Control': 'public, max-age=31536000, immutable'
     }}));
   };
 }());
 </script>
+
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":217915884,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":147911580,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
