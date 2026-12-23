@@ -1,0 +1,74 @@
+name: Deploy Urban Strike Web Build
+
+on:
+  push:
+    branches:
+      - gh-pages
+    paths:
+      - .github/workflows/deploy-urban-strike.yml
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Download and verify build bundle
+        env:
+          BUNDLE_URL: https://f84632944874bd.app.lhr.life/UrbanStrike-Publish-Bundle.zip
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/urban-strike
+          curl --fail --location --retry 8 --retry-delay 4 --retry-all-errors --max-time 1800 "$BUNDLE_URL" -o /tmp/urban-strike.zip
+          unzip -tq /tmp/urban-strike.zip
+          unzip -q /tmp/urban-strike.zip -d /tmp/urban-strike
+          test -f /tmp/urban-strike/publish_bundle/index.html
+          test -f /tmp/urban-strike/publish_bundle/pck/segment-001
+          test -f /tmp/urban-strike/publish_bundle/pck/segment-002
+
+      - name: Replace published Web build and PBR review gallery
+        run: |
+          set -euo pipefail
+          rm -f index.html index.js index.wasm index.pck index.audio.worklet.js index.audio.position.worklet.js index.icon.png index.apple-touch-icon.png index.png
+          rm -rf pck review
+          cp -a /tmp/urban-strike/publish_bundle/. .
+          cat > README.md <<'EOF'
+          # Urban Strike / Naija City
+
+          Updated Godot 4.8 Web development build.
+
+          - Play: https://sanuyob.github.io/Naija-City-Godot/
+          - PBR asset gallery: https://sanuyob.github.io/Naija-City-Godot/review/
+          - Engine: Godot 4.8
+          - Character rigs: Operator and Raider, nine animation clips each
+          - Weapons: pistol, assault rifle, machine gun
+          - Combat: visible moving player/enemy projectiles, collision impacts and damage
+          - Gadgets: recon drone scan/hack, EMP pulse and wrist scanner
+          - Materials: Poly Haven CC0 base-colour, normal and roughness/metallic maps
+
+          WebGL2 is required. This is a development preview, not an Android APK or final photorealistic production build.
+          EOF
+          rm -rf /tmp/urban-strike /tmp/urban-strike.zip
+          test -f index.html
+          test -f index.js
+          test -f index.wasm
+          test -f pck/segment-001
+          test -f pck/segment-002
+          test -f review/index.html
+
+      - name: Commit and publish to GitHub Pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "[deploy-assets] Publish Urban Strike PBR Web build"
+          git push origin HEAD:gh-pages
