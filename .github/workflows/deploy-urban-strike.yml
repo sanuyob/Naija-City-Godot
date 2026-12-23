@@ -23,7 +23,7 @@ jobs:
 
       - name: Download and verify build bundle
         env:
-          BUNDLE_URL: https://f84632944874bd.app.lhr.life/UrbanStrike-Publish-Bundle.zip
+          BUNDLE_URL: https://bxpkx-64-34-93-59.free.pinggy.net/UrbanStrike-Publish-Bundle.zip
         run: |
           set -euo pipefail
           mkdir -p /tmp/urban-strike
