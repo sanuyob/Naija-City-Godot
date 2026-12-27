@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "coordinate_rule": "Use the exact imported scene hierarchy and local transforms. Each INT_ROOT node is parented to the host interior meshes and has an INT_ENTRY child on its negative-Y street-facing side.",
+  "low_rise_buildings": [
+    {
+      "host": "BLD_Block",
+      "type": "mixed_use",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block",
+      "entry": "INT_ENTRY_BLD_Block"
+    },
+    {
+      "host": "BLD_Block.001",
+      "type": "apartments",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.001",
+      "entry": "INT_ENTRY_BLD_Block.001"
+    },
+    {
+      "host": "BLD_Block.002",
+      "type": "pharmacy",
+      "floors": 5,
+      "root": "INT_ROOT_BLD_Block.002",
+      "entry": "INT_ENTRY_BLD_Block.002"
+    },
+    {
+      "host": "BLD_Block.004",
+      "type": "residential",
+      "floors": 3,
+      "root": "INT_ROOT_BLD_Block.004",
+      "entry": "INT_ENTRY_BLD_Block.004"
+    },
+    {
+      "host": "BLD_Block.005",
+      "type": "hotel",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.005",
+      "entry": "INT_ENTRY_BLD_Block.005"
+    },
+    {
+      "host": "BLD_Block.006",
+      "type": "office",
+      "floors": 7,
+      "root": "INT_ROOT_BLD_Block.006",
+      "entry": "INT_ENTRY_BLD_Block.006"
+    },
+    {
+      "host": "BLD_Block.008",
+      "type": "market",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.008",
+      "entry": "INT_ENTRY_BLD_Block.008"
+    },
+    {
+      "host": "BLD_Block.009",
+      "type": "workshop",
+      "floors": 2,
+      "root": "INT_ROOT_BLD_Block.009",
+      "entry": "INT_ENTRY_BLD_Block.009"
+    },
+    {
+      "host": "BLD_Block.010",
+      "type": "clinic",
+      "floors": 7,
+      "root": "INT_ROOT_BLD_Block.010",
+      "entry": "INT_ENTRY_BLD_Block.010"
+    },
+    {
+      "host": "BLD_Block.011",
+      "type": "apartments",
+      "floors": 7,
+      "root": "INT_ROOT_BLD_Block.011",
+      "entry": "INT_ENTRY_BLD_Block.011"
+    },
+    {
+      "host": "BLD_Block.012",
+      "type": "admin",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block.012",
+      "entry": "INT_ENTRY_BLD_Block.012"
+    },
+    {
+      "host": "BLD_Block.014",
+      "type": "cafe",
+      "floors": 4,
+      "root": "INT_ROOT_BLD_Block.014",
+      "entry": "INT_ENTRY_BLD_Block.014"
+    },
+    {
+      "host": "BLD_Block.015",
+      "type": "office",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.015",
+      "entry": "INT_ENTRY_BLD_Block.015"
+    },
+    {
+      "host": "BLD_Block.016",
+      "type": "training",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block.016",
+      "entry": "INT_ENTRY_BLD_Block.016"
+    },
+    {
+      "host": "BLD_Block.018",
+      "type": "bank",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block.018",
+      "entry": "INT_ENTRY_BLD_Block.018"
+    },
+    {
+      "host": "BLD_Block.019",
+      "type": "residential",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.019",
+      "entry": "INT_ENTRY_BLD_Block.019"
+    },
+    {
+      "host": "BLD_Block.021",
+      "type": "retail",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block.021",
+      "entry": "INT_ENTRY_BLD_Block.021"
+    },
+    {
+      "host": "BLD_Block.022",
+      "type": "hospitality",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block.022",
+      "entry": "INT_ENTRY_BLD_Block.022"
+    },
+    {
+      "host": "BLD_Block.024",
+      "type": "office",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.024",
+      "entry": "INT_ENTRY_BLD_Block.024"
+    },
+    {
+      "host": "BLD_Block.026",
+      "type": "apartments",
+      "floors": 8,
+      "root": "INT_ROOT_BLD_Block.026",
+      "entry": "INT_ENTRY_BLD_Block.026"
+    },
+    {
+      "host": "BLD_Block.028",
+      "type": "gym",
+      "floors": 6,
+      "root": "INT_ROOT_BLD_Block.028",
+      "entry": "INT_ENTRY_BLD_Block.028"
+    },
+    {
+      "host": "BLD_Block.030",
+      "type": "workshop",
+      "floors": 4,
+      "root": "INT_ROOT_BLD_Block.030",
+      "entry": "INT_ENTRY_BLD_Block.030"
+    }
+  ],
+  "towers": [
+    {
+      "host": "HERO_Tower",
+      "type": "office",
+      "floors": 17,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower",
+      "entry": "INT_ENTRY_HERO_Tower"
+    },
+    {
+      "host": "HERO_Tower.001",
+      "type": "hotel",
+      "floors": 23,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.001",
+      "entry": "INT_ENTRY_HERO_Tower.001"
+    },
+    {
+      "host": "HERO_Tower.002",
+      "type": "hospitality",
+      "floors": 19,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.002",
+      "entry": "INT_ENTRY_HERO_Tower.002"
+    },
+    {
+      "host": "HERO_Tower.003",
+      "type": "command",
+      "floors": 25,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.003",
+      "entry": "INT_ENTRY_HERO_Tower.003"
+    },
+    {
+      "host": "HERO_Tower.004",
+      "type": "finance",
+      "floors": 20,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.004",
+      "entry": "INT_ENTRY_HERO_Tower.004"
+    },
+    {
+      "host": "HERO_Tower.005",
+      "type": "residential",
+      "floors": 18,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.005",
+      "entry": "INT_ENTRY_HERO_Tower.005"
+    },
+    {
+      "host": "HERO_Tower.006",
+      "type": "technology",
+      "floors": 22,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.006",
+      "entry": "INT_ENTRY_HERO_Tower.006"
+    },
+    {
+      "host": "HERO_Tower.007",
+      "type": "residential",
+      "floors": 16,
+      "elevators": 2,
+      "protected_stairs": 1,
+      "root": "INT_ROOT_HERO_Tower.007",
+      "entry": "INT_ENTRY_HERO_Tower.007"
+    }
+  ],
+  "total_interior_buildings": 30,
+  "note": "Interior meshes are grouped beneath each building's root; hide/show the root as one unit. Doorway collision apertures still need to be matched to the game's player collision and door-interaction setup."
+}
