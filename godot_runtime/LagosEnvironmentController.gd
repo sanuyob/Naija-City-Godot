@@ -176,7 +176,7 @@ func _apply_time_of_day(hour: float) -> void:
     _moon.rotation_degrees = Vector3(-34.0, -152.0, 0.0)
     _moon.light_energy = 0.12 * night
     _moon.shadow_enabled = false
-    _moon.sky_mode = DirectionalLight3D.SKY_MODE_SKY_ONLY
+    _moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_AND_SKY
 
     _environment.ambient_light_color = Color(0.20, 0.27, 0.39).lerp(Color(0.62, 0.69, 0.78), daylight)
     _environment.ambient_light_energy = lerpf(0.28, 0.78, daylight)
