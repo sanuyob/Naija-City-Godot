@@ -45,7 +45,13 @@ func _process(_delta: float) -> void:
         return
 
     if _active_root != null:
-        if _player.global_position.distance_to(_active_root.global_position) > exit_distance:
+        # Godot is Y-up: ignore vertical separation so tower residents are not
+        # ejected from an interior merely because they are on an upper floor.
+        var horizontal_delta := Vector2(
+            _player.global_position.x - _active_root.global_position.x,
+            _player.global_position.z - _active_root.global_position.z
+        )
+        if horizontal_delta.length() > exit_distance:
             _deactivate_current()
         return
 
